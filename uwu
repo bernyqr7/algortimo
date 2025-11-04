@@ -1,0 +1,31 @@
+Entrada:
+    intereses_personales
+    fortalezas_académicas
+    opciones_carreras = {Arquitectura, Actuaría, ...}
+    universidades = {TEC, ...}
+
+Funciones auxiliares:
+    Investigar(carrera) -> info_carrera
+    EvaluarAjuste(info_carrera, intereses_personales, fortalezas_académicas) -> score
+    InvestigarTroncoComun(universidad, area) -> {opciones_tronco}
+    TomarClasesIniciales(tronco) -> experiencia
+    ReevaluarConExperiencia(experiencia, carreras_relacionadas) -> carrera_preferida
+
+Algoritmo:
+1. objetivo ← "elegir carrera"
+2. candidatos ← filtrar(opciones_carreras, compatibles_con(intereses_personales))
+3. // Tu caso real:
+   candidatos ← {Arquitectura, Actuaría}
+4. Para cada c en candidatos:
+       info[c] ← Investigar(c)
+       score[c] ← EvaluarAjuste(info[c], intereses_personales, fortalezas_académicas)
+5. universidad ← seleccionar(universidades, criterio="calidad y plan")  // TEC
+6. estructura ← "Tronco Común → luego carrera"
+7. opciones_tronco ← InvestigarTroncoComun(TEC, area="arquitectura")
+   // opciones_tronco = {Estudios Creativos, Ambiente Construido}
+8. tronco_elegido ← "Ambiente Construido"
+9. experiencia_inicial ← TomarClasesIniciales(tronco_elegido)
+10. carreras_relacionadas ← {Arquitectura, Ingeniería Civil, ...}
+11. carrera_preferida ← ReevaluarConExperiencia(experiencia_inicial, carreras_relacionadas)
+    // Resultado real: carrera_preferida = "Ingeniería Civil"
+12. devolver carrera_preferida
